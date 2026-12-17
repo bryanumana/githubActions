@@ -1,0 +1,18 @@
+name: Triggers
+run-name: Ejecución con Triggers
+on:
+    schedule:
+        - cron: '10 17 * * *'
+
+jobs:
+    hola-mundo:
+            runs-on: ubuntu-latest
+            steps:
+                - name: Descargar el repositorio
+                  uses: actions/checkout@v4
+
+                - name: Definir variable
+                  run:  echo "USERNAME=${{github.actor}}" >> $GITHUB_ENV
+                  
+                - name: Ejecutar archivo Python
+                  run: python HolaMundo.py
