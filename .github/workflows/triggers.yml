@@ -3,7 +3,7 @@ run-name: Ejecución lanzada en GitHub Actions con SCHEDULE
 
 on:
   schedule:
-    - cron: '10 19 * * *'
+    - cron: '15 14 * * *'
 
 jobs:
   hola-mundo:
