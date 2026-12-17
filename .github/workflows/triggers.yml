@@ -1,16 +1,23 @@
 name: Schedule
+
 run-name: Ejecución lanzada en GitHub Actions con SCHEDULE
 
 on:
   schedule:
-    - cron: '15 14 * * *'
+    - cron: '25 19 * * *'
 
 jobs:
   hola-mundo:
     runs-on: ubuntu-latest
+
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
       - name: Definir variable
         run: echo "USERNAME=${{ github.actor }}" >> "$GITHUB_ENV"
