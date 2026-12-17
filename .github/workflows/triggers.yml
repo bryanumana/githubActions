@@ -1,8 +1,8 @@
 name: Triggers
-run-name: Ejecución con Triggers
+run-name: Ejecución lanzada en GitHub Actions con SCHEDULE
 on:
     schedule:
-        - cron: '18 17 * * *'
+        - cron: '30 12 * * *'
 
 jobs:
     hola-mundo:

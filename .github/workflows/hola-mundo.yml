@@ -1,5 +1,5 @@
 name: hola-mundo
-run-name: Ejecución lanzada en GitHub Actions
+run-name: Ejecución lanzada en GitHub Actions con PUSH
 on: [push]
 
 jobs:
