@@ -2,7 +2,7 @@ name: Triggers
 run-name: Ejecución con Triggers
 on:
     schedule:
-        - cron: '10 17 * * *'
+        - cron: '18 17 * * *'
 
 jobs:
     hola-mundo:
