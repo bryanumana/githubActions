@@ -1,4 +1,4 @@
-name: hola-mundo
+name: PUSH
 run-name: Ejecución lanzada en GitHub Actions con PUSH
 on: [push]
 

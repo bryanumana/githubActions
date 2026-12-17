@@ -1,4 +1,4 @@
-name: WorkFlow
+name: Workflow Dispatch
 run-name: Ejecución lanzada en GitHub Actions con Workflow Dispatch
 
 on:
