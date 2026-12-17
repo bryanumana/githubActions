@@ -1,18 +1,19 @@
-name: Triggers
+name: Schedule
 run-name: Ejecución lanzada en GitHub Actions con SCHEDULE
+
 on:
-    schedule:
-        - cron: '05 13 * * *'
+  schedule:
+    - cron: '55 19 * * *'
 
 jobs:
-    hola-mundo:
-            runs-on: ubuntu-latest
-            steps:
-                - name: Descargar el repositorio
-                  uses: actions/checkout@v4
+  hola-mundo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
 
-                - name: Definir variable
-                  run:  echo "USERNAME=${{github.actor}}" >> $GITHUB_ENV
-                  
-                - name: Ejecutar archivo Python
-                  run: python HolaMundo.py
+      - name: Definir variable
+        run: echo "USERNAME=${{ github.actor }}" >> "$GITHUB_ENV"
+
+      - name: Ejecutar archivo Python
+        run: python HolaMundo.py
