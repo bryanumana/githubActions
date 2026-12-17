@@ -1,32 +1,35 @@
 name: WorkFlow
 run-name: Ejecución lanzada en GitHub Actions con Workflow Dispatch
-    input:
-        lenguaje_favorito:
-            description: Python
-            required: true
-            type: choice
-            options:
-            - Python
-            - Java
-            - GO
-        nombre:
-                description: 'BUGH'
-                requirided: true
-                default: Pepe
-                type: string
+
+on:
+  workflow_dispatch:
+    inputs:
+      lenguaje_favorito:
+        description: Lenguaje favorito
+        required: true
+        type: choice
+        options:
+          - Python
+          - Java
+          - Go
+      nombre:
+        description: Nombre del usuario
+        required: true
+        default: Pepe
+        type: string
 
 jobs:
-    hola-mundo-manual:
-            runs-on: ubuntu-latest
-            steps:
-                - name: Descargar el repositorio
-                  uses: actions/checkout@v4
+  hola-mundo-manual:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
 
-                - name: Definir variable
-                  run:  echo "USERNAME=${{ inputs.nombre }}" >> $GITHUB_ENV
-                  
-                - name: Definir lenguaje
-                - run: echo "LANGUAGE=${{ inputs.lenguaje_favorito }}" >> $GITHUB_ENV
-                
-                - name: Ejecutar archivo Python
-                  run: python HolaMundo.py
+      - name: Definir variable
+        run: echo "USERNAME=${{ inputs.nombre }}" >> "$GITHUB_ENV"
+
+      - name: Definir lenguaje
+        run: echo "LANGUAGE=${{ inputs.lenguaje_favorito }}" >> "$GITHUB_ENV"
+
+      - name: Ejecutar archivo Python
+        run: python HolaMundo.py
