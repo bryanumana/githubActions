@@ -1,35 +1,19 @@
-name: Workflow Dispatch
-run-name: Ejecución lanzada en GitHub Actions con Workflow Dispatch
+name: Schedule
+run-name: Ejecución lanzada en GitHub Actions con SCHEDULE
 
 on:
-  workflow_dispatch:
-    inputs:
-      lenguaje_favorito:
-        description: Lenguaje favorito
-        required: true
-        type: choice
-        options:
-          - Python
-          - Java
-          - Go
-      nombre:
-        description: Nombre del usuario
-        required: true
-        default: Pepe
-        type: string
+  schedule:
+    - cron: '0 19 17 12 *'
 
 jobs:
-  hola-mundo-manual:
+  hola-mundo:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
 
       - name: Definir variable
-        run: echo "USERNAME=${{ inputs.nombre }}" >> "$GITHUB_ENV"
-
-      - name: Definir lenguaje
-        run: echo "LANGUAGE=${{ inputs.lenguaje_favorito }}" >> "$GITHUB_ENV"
+        run: echo "USERNAME=${{ github.actor }}" >> "$GITHUB_ENV"
 
       - name: Ejecutar archivo Python
         run: python HolaMundo.py

@@ -1,4 +1,4 @@
-name: PUSH
+name: Push
 run-name: Ejecución lanzada en GitHub Actions con PUSH
 on: [push]
 
